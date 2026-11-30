@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureScan — Student Code Security Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">SecureScan</div>
+      <div class="subtitle">Student code security analyzer</div>
+    </div>
+    <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h1>Find security mistakes before code review.</h1>
+      <p>
+        Paste a code snippet, choose its language, and get a severity-ranked
+        explanation with an exact fix and an explicit list of what static analysis cannot verify.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <div>
+            <h2>1. Source code</h2>
+            <span id="lineCount">0 lines</span>
+          </div>
+          <select id="language">
+            <option>Auto-detect</option>
+            <option>JavaScript / TypeScript</option>
+            <option>Python</option>
+            <option>Java</option>
+            <option>C / C++</option>
+            <option>PHP</option>
+            <option>Go</option>
+            <option>SQL</option>
+          </select>
+        </div>
+
+        <div class="samples">
+          <button class="sample-btn" data-sample="sql">Python SQL example</button>
+          <button class="sample-btn" data-sample="secret">Hardcoded secret</button>
+          <button class="sample-btn" data-sample="safe">Safer example</button>
+        </div>
+
+        <textarea id="code" spellcheck="false" placeholder="Paste your code here..."></textarea>
+
+        <button id="analyzeBtn" class="primary-btn">
+          <span id="btnText">Analyze code</span>
+        </button>
+
+        <div id="error" class="error hidden"></div>
+      </section>
+
+      <section class="panel results-panel">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">⌕</div>
+          <h2>Analysis results</h2>
+          <p>Your findings will appear here after you run a scan.</p>
+        </div>
+
+        <div id="loadingState" class="empty-state hidden">
+          <div class="spinner"></div>
+          <h2>Reviewing the code…</h2>
+          <p>Looking for common security weaknesses and explaining them in student-friendly language.</p>
+        </div>
+
+        <div id="results" class="hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
